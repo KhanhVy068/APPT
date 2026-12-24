@@ -1,4 +1,4 @@
-from transformers import BertModel, AdamW, BertTokenizer
+from transformers import BertModel, BertTokenizer
 import torch
 
 class Config(object):
@@ -31,9 +31,9 @@ class Config(object):
 
         # GPU 配置使用检测
         self.device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
-        self.device_ids = [0,1]
+        self.device_ids = list(range(torch.cuda.device_count()))
         # GPU 是否使用cuda
-        self.use_cuda = True
+        self.use_cuda = torch.cuda.is_available()
 
         # bert 预训练模型
         self.model_path = 'bert-base-uncased'

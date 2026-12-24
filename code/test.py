@@ -1,5 +1,5 @@
 import numpy as np
-from transformers import AutoTokenizer, AdamW
+from transformers import AutoTokenizer
 from torch.utils.data import DataLoader
 import torch
 import os
