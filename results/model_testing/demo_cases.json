@@ -1,0 +1,46 @@
+[
+    {
+        "Index":0,
+        "Category":"TN",
+        "Buggy_Code":"case ' \/ ' : out . write ( ' \\ \\ ' ) ; out . write ( ' \/ ' ) ;",
+        "Patched_Code":"case ' \/ ' : if ( escapeSingleQuote ) { out . write ( ' \\ \\ ' ) ; } out . write ( ' \/ ' ) ;",
+        "Actual":"Correct Patch",
+        "Prediction":"Correct Patch",
+        "Correct_Score":0.9791754708,
+        "Overfitting_Score":0.0208245292,
+        "Is_Correct":true
+    },
+    {
+        "Index":198,
+        "Category":"TP",
+        "Buggy_Code":"} } } return minRow ; } return minRatioPositions . get ( 0 ) ; }",
+        "Patched_Code":"} } } } return minRatioPositions . get ( 0 ) ; }",
+        "Actual":"Overfitting Patch",
+        "Prediction":"Overfitting Patch",
+        "Correct_Score":0.0264922976,
+        "Overfitting_Score":0.9735077024,
+        "Is_Correct":true
+    },
+    {
+        "Index":43,
+        "Category":"FP",
+        "Buggy_Code":"* @ return { @ code true } if the values are equal . public static boolean equals ( double x , double y ) { return equals ( x , y , 1 ) ; }",
+        "Patched_Code":"* @ return { @ code true } if the values are equal . public static boolean equals ( double x , double y ) { return ( Double . isNaN ( x ) & & Double . isNaN ( y ) ) | | x = = y ; }",
+        "Actual":"Correct Patch",
+        "Prediction":"Overfitting Patch",
+        "Correct_Score":0.0265462995,
+        "Overfitting_Score":0.9734537005,
+        "Is_Correct":false
+    },
+    {
+        "Index":180,
+        "Category":"FN",
+        "Buggy_Code":"\/ \/ \/ \/ contract with translators is that they have to understand codepoints \/ \/ \/ \/ and they just took care of a surrogate pair for ( int pt = 0 ; pt < consumed ; pt + + ) { pos + = Character . charCount ( Character . codePointAt ( input , pos ) ) ; } } }",
+        "Patched_Code":"\/ \/ \/ \/ contract with translators is that they have to understand codepoints \/ \/ \/ \/ and they just took care of a surrogate pair for ( int pt = 0 ; pt < consumed ; pt + + ) { pos + = Character . charCount ( Character . codePointAt ( input , 0 ) ) ; } } }",
+        "Actual":"Overfitting Patch",
+        "Prediction":"Correct Patch",
+        "Correct_Score":0.9816228971,
+        "Overfitting_Score":0.0183771029,
+        "Is_Correct":false
+    }
+]
